@@ -1,0 +1,52 @@
+{
+  "name": "@matterandmotion/wivo",
+  "version": "0.1.0",
+  "description": "Website image and video optimization: responsive images, web-ready MP4s, posters and markup, with fixed presets. Made for coding agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "wivo": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matterandmotion/wivo.git"
+  },
+  "homepage": "https://github.com/matterandmotion/wivo#readme",
+  "bugs": "https://github.com/matterandmotion/wivo/issues",
+  "keywords": [
+    "images",
+    "video",
+    "optimization",
+    "responsive-images",
+    "avif",
+    "h264",
+    "agent-skills",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "test": "vitest run --exclude test/smoke.test.ts",
+    "test:smoke": "vitest run test/smoke.test.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@jsquash/avif": "2.1.1",
+    "@matterandmotion/ffmpeg-lite": "0.1.0",
+    "wasm-vips": "0.0.19"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

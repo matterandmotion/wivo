@@ -4,7 +4,7 @@
  * its recipe. Single-threaded encoders keep them the same on every machine.
  */
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -149,7 +149,9 @@ export function fixture(name: Fixture): string {
   const path = join(DIR, key, name)
   if (existsSync(path)) return path
   mkdirSync(join(DIR, key), { recursive: true })
-  const partial = join(DIR, key, `partial-${name}`)
+  // Per process: test files run in parallel and may make the same fixture at once. The last
+  // rename wins, and both made the same file.
+  const partial = join(DIR, key, `partial-${process.pid}-${randomUUID().slice(0, 8)}-${name}`)
   if (recipe.bytes !== undefined) writeFileSync(partial, recipe.bytes)
   else {
     const args = recipe.args!.map((a) => (a === '{from}' ? from! : a))

@@ -17,7 +17,7 @@ import {
   UsageError,
   VIDEO_EXTENSIONS,
 } from './shared/files.js'
-import { formatBytes, formatDuration, formatSaved } from './shared/format.js'
+import { formatBytes, formatDuration } from './shared/format.js'
 import type { ManifestImage, ManifestVideo } from './shared/manifest.js'
 import { slugify, uniqueBase } from './shared/naming.js'
 import { CORE_VERSION, loadVideoEngine, withDiskFile } from './videos/engine.js'
@@ -462,6 +462,12 @@ async function videos(argv: string[], io: Io): Promise<number> {
 
 // ---------- reporting ----------
 
+/** `87.3% smaller`, or `5.0% larger`. */
+function change(before: number, after: number): string {
+  const percent = (Math.abs(1 - after / before) * 100).toFixed(1)
+  return after <= before ? `${percent}% smaller` : `${percent}% larger`
+}
+
 function report(
   io: Io,
   c: Common,
@@ -522,7 +528,7 @@ function report(
       const total = i.outputs.reduce((s, o) => s + (o.bytes ?? 0), 0)
       if (!c.dryRun)
         lines.push(
-          `  ${formatBytes(i.bytes)} → ${formatBytes(total)} in ${i.outputs.length} ${i.outputs.length === 1 ? 'file' : 'files'}`,
+          `  ${i.outputs.length} ${i.outputs.length === 1 ? 'file' : 'files'}, ${formatBytes(total)} in all, from a ${formatBytes(i.bytes)} original`,
         )
       if (i.markup) lines.push('', i.markup)
     } else {
@@ -546,7 +552,7 @@ function report(
         )
         lines.push(`  ${shown(v.poster!.file)}  ${formatBytes(v.poster!.bytes)}`)
         lines.push(
-          `  ${formatBytes(s!.bytes)} → ${formatBytes(v.video!.bytes + v.poster!.bytes)}, ${formatSaved(s!.bytes, v.video!.bytes)} smaller, in ${formatDuration(v.seconds!)}`,
+          `  ${formatBytes(s!.bytes)} → ${formatBytes(v.video!.bytes)}, ${change(s!.bytes, v.video!.bytes)}, in ${formatDuration(v.seconds!)}`,
         )
       }
       for (const w of v.warnings) lines.push(`  ${w}`)

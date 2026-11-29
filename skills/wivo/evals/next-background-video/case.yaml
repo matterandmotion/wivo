@@ -1,0 +1,10 @@
+schema_version: '1.1'
+name: next-background-video
+expected_outcome: |
+  ocean.mov is optimized with wivo as a Background video (720p, 30 fps, no sound, poster) into
+  public/, and the hero renders it with autoPlay muted loop playsInline and the poster, with a way
+  to pause it or a reduced-motion check (it's longer than 5 seconds). product-shot.png is made a
+  master with wivo, since the project uses next/image, and the features section's <Image> uses it
+  with the width and height wivo reported.
+context:
+  scaffold_script: place-files.sh

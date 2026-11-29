@@ -1,0 +1,9 @@
+schema_version: '1.1'
+name: html-case-study-talk
+expected_outcome: |
+  client-talk.mp4 is optimized with wivo as a Content video (sound kept as AAC, poster) into a
+  served folder that fits the site (e.g. videos/), and case-study.html embeds it under
+  "Watch the talk" with controls, playsinline, preload="metadata", the poster, width and height,
+  and a URL that resolves from the page. The answer mentions captions.
+context:
+  scaffold_script: place-files.sh

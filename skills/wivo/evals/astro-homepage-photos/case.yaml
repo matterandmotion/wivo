@@ -1,0 +1,9 @@
+schema_version: '1.1'
+name: astro-homepage-photos
+expected_outcome: |
+  The hero photo and the three headshots are optimized with wivo (the hero as a hero responsive
+  set, the headshots as card or content responsive sets) into public/, and the homepage uses the
+  <picture> markup wivo printed, with alt text: the hero eager with high fetch priority, the
+  headshots lazy-loaded. The originals in media/ are left as they are.
+context:
+  scaffold_script: place-files.sh

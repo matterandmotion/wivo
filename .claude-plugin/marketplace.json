@@ -1,0 +1,24 @@
+{
+  "name": "wivo",
+  "owner": {
+    "name": "Matter & Motion",
+    "url": "https://github.com/matterandmotion"
+  },
+  "metadata": {
+    "description": "wivo: website image and video optimization for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "wivo",
+      "description": "Optimizes a website's images and videos with fixed presets: responsive images with <picture> markup, masters for image components and CMSs, and small MP4s with posters and <video> markup. Runs the wivo command; needs only Node 22 or later.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/wivo"],
+      "license": "MIT",
+      "homepage": "https://github.com/matterandmotion/wivo",
+      "repository": "https://github.com/matterandmotion/wivo",
+      "keywords": ["images", "video", "optimization", "responsive-images", "web-performance"]
+    }
+  ]
+}

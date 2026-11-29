@@ -7,7 +7,51 @@ Website image and video optimization. A command-line tool with fixed presets, so
 
 It needs only Node 22 or later. The encoders are WebAssembly, installed with the package, so there's no ffmpeg or libvips to install, on any operating system. They're the same engines and settings as [Image Optimizer](https://image-optimizer.matterandmotion.studio) and [Video Optimizer](https://video-optimizer.matterandmotion.studio), so the files are the same too.
 
-The agent skill comes next.
+## The agent skill
+
+The [wivo skill](skills/wivo/SKILL.md) tells a coding agent how to use wivo in a website project:
+
+- check that it runs
+- look at the framework and the files
+- choose the role or use for each file
+- run wivo, put the markup in, and report what it made
+
+Agents then make every image and video the same way, instead of writing their own ffmpeg or sharp commands. It's an [Agent Skill](https://agentskills.io), so it works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents.
+
+**Claude Code:**
+
+```
+/plugin install wivo --marketplace matterandmotion/wivo
+```
+
+On Claude Code before 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add matterandmotion/wivo
+/plugin install wivo@wivo
+```
+
+**For a whole team:** add this to a project's `.claude/settings.json`. Claude Code then offers the skill to everyone who opens the project:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "wivo": { "source": { "source": "github", "repo": "matterandmotion/wivo" } }
+  },
+  "enabledPlugins": { "wivo@wivo": true }
+}
+```
+
+**Other agents**, with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add matterandmotion/wivo          # into this project
+npx skills add matterandmotion/wivo -g       # for every project
+```
+
+Or copy `skills/wivo/` into the project's `.claude/skills/` or `.agents/skills/` folder.
+
+The skill runs a fixed version of wivo (`npx @matterandmotion/wivo@0.1.0`), so every agent and every computer makes the same files. A new wivo version comes with a matching update of the skill.
 
 ## Using it
 
@@ -125,6 +169,8 @@ pnpm test           # unit tests, and the engines end to end
 pnpm build          # dist/
 pnpm test:smoke     # the built CLI as its own process (after pnpm build); needs only Node
 ```
+
+The skill's test cases are in `skills/wivo/evals/`: realistic requests in small Astro, Next.js and plain HTML projects, with the checks a good result passes. With Claude Code they run with `claude plugin eval skills/wivo --scaffold --allow-tools Write,Edit,Bash` (real model runs). The test media is made with the native `ffmpeg`.
 
 Pull requests go to `staging`. `staging` is merged into `main`.
 

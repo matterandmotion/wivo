@@ -1,0 +1,3 @@
+.hero { position: relative; min-height: 80vh; display: grid; place-items: center; overflow: hidden; }
+.hero h1 { position: relative; color: white; font-size: 4rem; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 4rem; }

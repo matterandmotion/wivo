@@ -1,0 +1,65 @@
+name: Publish
+
+# Publishes the version in package.json to npm and creates its GitHub release.
+# Run it by hand on main, once the release PR is merged: Actions → Publish → Run workflow.
+# npm trusts this workflow by its file name (trusted publishing), so there's no npm token to
+# keep, and npm adds provenance: a public record that this workflow built the package.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # the GitHub release
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: Use npm 11 (trusted publishing needs 11.5.1 or later)
+        run: npm install -g npm@11 && npm --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Install ffmpeg (makes the test videos)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:smoke
+      - name: Pack
+        id: pack
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          npm pack
+          sha256sum "matterandmotion-wivo-$version.tgz" | tee SHA256SUMS
+      - name: Publish to npm
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          if npm view "@matterandmotion/wivo@$VERSION" version > /dev/null 2>&1; then
+            echo "$VERSION is already on npm; not publishing it again."
+          else
+            npm publish "./matterandmotion-wivo-$VERSION.tgz" --access public
+          fi
+      - name: Create the GitHub release
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "The v$VERSION release already exists."
+          else
+            gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "wivo $VERSION" --generate-notes \
+              "./matterandmotion-wivo-$VERSION.tgz" ./SHA256SUMS
+          fi

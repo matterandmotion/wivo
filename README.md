@@ -175,6 +175,12 @@ The skill's test cases are in `skills/wivo/evals/`: realistic requests in small 
 
 Pull requests go to `staging`. `staging` is merged into `main`.
 
+To release a version:
+
+1. In one pull request, set the new version in `package.json`, in the plugin's `version` in `.claude-plugin/marketplace.json`, and in every pinned `@matterandmotion/wivo@…` (this README, `SKILL.md`, `references/setup.md`).
+2. Merge `staging` into `main`.
+3. Straight after, run **Actions → Publish → Run workflow** on `main`. It runs the checks and tests, publishes the package to npm with trusted publishing, and creates the GitHub release with the package and its SHA-256.
+
 ## Third-party software
 
 wivo installs these as separate npm packages:

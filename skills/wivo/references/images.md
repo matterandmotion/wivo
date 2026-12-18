@@ -22,6 +22,7 @@ Each image becomes several widths in modern formats, and `<picture>` markup that
 | `graphic` | 800, 1600                  | `(min-width: 800px) 800px, 100vw`                           |
 
 - **Never enlarged:** widths larger than the original are dropped. If the original falls between two widths, its own width is added, unless it's within 15% of the largest one kept. A 1000 px photo as `content` gives 400, 800 and 1000.
+- **Tall hero photos stop at 2560 px high.** A page has to fit a tall photo within the screen, so it's rarely shown as wide as a landscape one. Its widths stop where the height reaches 2560 px, and that width is added: a 4000 × 6000 photo gets 640, 960, 1280 and 1706. `content` and `card` photos keep every width, because the column or grid sets their width.
 - **Photos** become AVIF with a JPEG fallback, or a WebP fallback when they're transparent.
 - **Graphics** become lossless WebP with a PNG fallback, so edges and text stay sharp.
 - **Quality:**
@@ -34,10 +35,10 @@ Each image becomes several widths in modern formats, and `<picture>` markup that
 
 ## Masters (`--mode master`)
 
-One file per image, no wider than `--master-width` (1920, 2560 or 3840; default 2560):
+One file per image, no larger than `--master-size` (1920, 2560 or 3840; default 2560):
 
-- **Photos:** JPEG at quality 90. That's high on purpose, because the image component or CMS re-encodes its own sizes from it.
-- **Graphics and transparent images:** PNG.
+- **Photos:** JPEG at quality 90, or PNG when they're transparent. That's high on purpose, because the image component or CMS re-encodes its own sizes from it. The limit applies to the longest side, so a phone's 3024 × 4032 portrait becomes 1920 × 2560, not 2560 × 3413: a tall photo is rarely shown taller than the screen.
+- **Graphics:** PNG. The limit applies to the width, so tall screenshots and infographics stay readable.
 
 Use a master when something else makes the sizes:
 
@@ -50,7 +51,7 @@ Use a master when something else makes the sizes:
 
 Making a responsive set for them would only stack a second set of sizes on top.
 
-`--master-width 3840` suits full-width heroes on large screens; 1920 suits content images.
+`--master-size 3840` suits full-width heroes on large screens; 1920 suits content images.
 
 ## Choosing the role
 

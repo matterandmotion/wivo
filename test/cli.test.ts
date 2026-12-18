@@ -160,6 +160,36 @@ describe('images', () => {
     )
   })
 
+  it('limits a tall photo on its longest side, and still takes --master-width', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'wivo-tall-'))
+    const { vips } = await loadImageEngine()
+    const portrait = vips.Image.gaussnoise(3000, 4000, { sigma: 30, mean: 128 }).cast('uchar')
+    writeFileSync(join(dir, 'portrait.jpg'), portrait.writeToBuffer('.jpg') as Uint8Array)
+    const master = (...flags: string[]) =>
+      wivo(
+        'images',
+        dir,
+        '--out',
+        join(dir, 'out'),
+        '--mode',
+        'master',
+        '--dry-run',
+        '--json',
+        ...flags,
+      )
+
+    const { json } = await master()
+    expect(json.results[0].outputs).toEqual([
+      expect.objectContaining({ format: 'jpeg', width: 1920, height: 2560 }),
+    ])
+    const sized = await master('--master-size', '1920')
+    expect(sized.json.results[0].outputs[0]).toMatchObject({ width: 1440, height: 1920 })
+    expect(sized.err).not.toMatch(/master-width/)
+    const old = await master('--master-width', '1920')
+    expect(old.json.results[0].outputs[0]).toMatchObject({ width: 1440, height: 1920 })
+    expect(old.err).toMatch(/--master-width is now --master-size/)
+  })
+
   it('plans without writing in a dry run', async () => {
     const out = join(site, 'public', 'dry')
     const {

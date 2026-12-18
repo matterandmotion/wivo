@@ -9,6 +9,9 @@ import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+/** HLG's BT.2020 colour, as x265 writes it into the HEVC stream. */
+const HLG_VUI = 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc'
+
 const H264 = ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16', '-threads', '1']
 /** testsrc2 is RGB: convert it to BT.709 limited range and tag it so. */
 const BT709 = [
@@ -51,7 +54,9 @@ export const FIXTURES = {
     args: [
       ...src('1280x720', 30, 1),
       ...['-vf', 'format=yuv420p10le', '-c:v', 'libx265', '-preset', 'ultrafast'],
-      ...['-x265-params', 'log-level=error:pools=1:frame-threads=1', '-tag:v', 'hvc1'],
+      // The colour is tagged in the HEVC stream too: with FFmpeg 9.1, the options below alone
+      // left the file without HLG tags.
+      ...['-x265-params', 'log-level=error:pools=1:frame-threads=1:' + HLG_VUI, '-tag:v', 'hvc1'],
       ...['-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc'],
     ],
   },

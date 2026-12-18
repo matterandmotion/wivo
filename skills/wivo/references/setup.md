@@ -35,24 +35,24 @@ Installing software changes the user's computer and may need their password. Sho
   - nvm: `nvm install --lts`
   - fnm: `fnm install --lts`
 
-If the project pins a Node version (`.nvmrc`, `.node-version`, `engines` in `package.json`, `volta`) and it's older than 22, don't change it without asking. A version manager can run wivo on a newer Node beside it, e.g. `nvm exec 22 npx @matterandmotion/wivo@0.1.0 check`.
+If the project pins a Node version (`.nvmrc`, `.node-version`, `engines` in `package.json`, `volta`) and it's older than 22, don't change it without asking. A version manager can run wivo on a newer Node beside it, e.g. `nvm exec 22 npx @matterandmotion/wivo@0.2.0 check`.
 
 ## Network
 
-The first `npx @matterandmotion/wivo@0.1.0` downloads wivo and its engines (about 35 MB) from the npm registry. Later runs use npm's cache.
+The first `npx @matterandmotion/wivo@0.2.0` downloads wivo and its engines (about 35 MB) from the npm registry. Later runs use npm's cache.
 
 - **Behind a proxy:** npm reads `HTTPS_PROXY` and `npm config get proxy`. Ask the user for their proxy settings rather than guessing.
-- **Offline:** if it was run once before on this machine, `npx --offline @matterandmotion/wivo@0.1.0 …` uses the cache.
+- **Offline:** if it was run once before on this machine, `npx --offline @matterandmotion/wivo@0.2.0 …` uses the cache.
 
 ## Adding wivo to a project
 
 Teams that optimize media often can pin wivo in the project:
 
 ```sh
-npm install --save-dev @matterandmotion/wivo@0.1.0
+npm install --save-dev @matterandmotion/wivo@0.2.0
 ```
 
-(or `pnpm add -D`, `yarn add -D`). `npx @matterandmotion/wivo@0.1.0` then uses the project's copy, with no download. Keep the version the same as in SKILL.md, so the files match these instructions.
+(or `pnpm add -D`, `yarn add -D`). `npx @matterandmotion/wivo@0.2.0` then uses the project's copy, with no download. Keep the version the same as in SKILL.md, so the files match these instructions.
 
 ## Speed and memory
 

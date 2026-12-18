@@ -12,7 +12,7 @@ wivo turns source images and videos into web-ready files with fixed, tested pres
 ## The command
 
 ```sh
-npx @matterandmotion/wivo@0.1.0 <command> ...
+npx @matterandmotion/wivo@0.2.0 <command> ...
 ```
 
 Always use this exact version: it's what these instructions describe, and a pinned version means every machine makes identical files. Below, `wivo` stands for that whole command.

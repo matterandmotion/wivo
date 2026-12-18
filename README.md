@@ -51,14 +51,14 @@ npx skills add matterandmotion/wivo -g       # for every project
 
 Or copy `skills/wivo/` into the project's `.claude/skills/` or `.agents/skills/` folder.
 
-The skill runs a fixed version of wivo (`npx @matterandmotion/wivo@0.1.0`), so every agent and every computer makes the same files. A new wivo version comes with a matching update of the skill.
+The skill runs a fixed version of wivo (`npx @matterandmotion/wivo@0.2.0`), so every agent and every computer makes the same files. A new wivo version comes with a matching update of the skill.
 
 ## Using it
 
 ```sh
-npx @matterandmotion/wivo@0.1.0 check
-npx @matterandmotion/wivo@0.1.0 images media/team.jpg --out public/images --role hero
-npx @matterandmotion/wivo@0.1.0 videos media/reel.mov --out public/videos --use background
+npx @matterandmotion/wivo@0.2.0 check
+npx @matterandmotion/wivo@0.2.0 images media/team.jpg --out public/images --role hero
+npx @matterandmotion/wivo@0.2.0 videos media/reel.mov --out public/videos --use background
 ```
 
 | Command                                         | What it does                                                           |
@@ -99,12 +99,13 @@ Folders are searched for images or videos, including subfolders, skipping the ou
 
 - **`--role auto`** (the default) makes graphics (logos, screenshots, flat illustrations) Graphic and photos Content. JPEGs are always photos.
 - **Images are never enlarged.** Widths larger than the original are dropped. If the original falls between two widths, its own width is added, unless it's within 15% of the largest one kept.
+- **Tall hero photos stop at 2560 px high.** A page has to fit a tall photo within the screen, so its widths stop where the height reaches 2560 px, and that width is added. Content and card photos keep every width.
 - **Photos** become AVIF with a JPEG fallback, or a WebP fallback if they're transparent. **Graphics** become lossless WebP with a PNG fallback.
 - **`--quality lower|balanced|higher`** sets AVIF 45, 58 or 70, and JPEG and WebP 70, 80 or 88.
 - **Markup:** hero images load eagerly with `fetchpriority="high"`. The rest are lazy-loaded with `sizes="auto, …"`. The `sizes` values are starting points: adjust them to the layout.
 - **`--placeholder`** adds the image's average colour as an inline `background-color`, shown until it loads. Off by default, because a strict Content Security Policy blocks inline styles.
 
-`--mode master` makes one file per image, up to `--master-width` (1920, 2560 or 3840; default 2560): JPEG at quality 90 for photos, PNG for graphics and transparent images. Use it for a CMS, or a framework that makes its own sizes (`next/image`, `astro:assets`, Nuxt Image).
+`--mode master` makes one file per image, up to `--master-size` (1920, 2560 or 3840; default 2560): JPEG at quality 90 for photos, PNG for graphics and transparent images. The size limits a photo's longest side, so a tall photo isn't needlessly large, and a graphic's width, so tall screenshots stay readable. Use it for a CMS, or a framework that makes its own sizes (`next/image`, `astro:assets`, Nuxt Image).
 
 Every image:
 

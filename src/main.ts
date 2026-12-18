@@ -54,7 +54,9 @@ Images:
                               Widths and sizes (default auto: Graphic for logos,
                               screenshots and flat illustrations, Content for photos)
   --quality lower|balanced|higher            (default balanced)
-  --master-width 1920|2560|3840              Longest width of a master (default 2560)
+  --master-size 1920|2560|3840
+                              Largest size of a master: the longest side of a photo,
+                              the width of a graphic (default 2560)
   --placeholder               The average colour as the <img> background while it loads
 
 Videos:
@@ -334,12 +336,16 @@ async function images(argv: string[], io: Io): Promise<number> {
       mode: { type: 'string' },
       role: { type: 'string' },
       quality: { type: 'string' },
+      'master-size': { type: 'string' },
+      // wivo 0.1's name, from when it limited only the width.
       'master-width': { type: 'string' },
       placeholder: { type: 'boolean' },
     },
   })
   if (values.help) return (io.out(HELP), 0)
   const c = common(values, positionals, '/images/')
+  const oldName = values['master-size'] === undefined && values['master-width'] !== undefined
+  if (oldName) io.err('Note: --master-width is now --master-size.\n')
   const settings: ImageSettings = {
     mode: choice('mode', values.mode, ['responsive', 'master'] as const, 'responsive') as Mode,
     role: choice(
@@ -353,7 +359,12 @@ async function images(argv: string[], io: Io): Promise<number> {
         choice('quality', values.quality, ['lower', 'balanced', 'higher'] as const, 'balanced')
       ],
     masterWidth: Number(
-      choice('master-width', values['master-width'], ['1920', '2560', '3840'] as const, '2560'),
+      choice(
+        oldName ? 'master-width' : 'master-size',
+        oldName ? values['master-width'] : values['master-size'],
+        ['1920', '2560', '3840'] as const,
+        '2560',
+      ),
     ),
     path: c.path,
     markup: c.markup,

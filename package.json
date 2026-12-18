@@ -1,6 +1,6 @@
 {
   "name": "@matterandmotion/wivo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Website image and video optimization: responsive images, web-ready MP4s, posters and markup, with fixed presets. Made for coding agents.",
   "license": "MIT",
   "type": "module",
